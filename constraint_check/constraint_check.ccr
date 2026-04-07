@@ -1,4 +1,4 @@
-##### Written on 2025/09/18 11:21:32 ###############################
+##### Written on 2026/04/03 20:29:34 ###############################
 
 
 ##### INFO ##################################################
@@ -10,7 +10,7 @@ Top Module :
 	pcie_dma_test
 
 Constraint File(s) : 
-	D:/fpga_rk/my_fpga_demo/pcie_dma_test_100h/fdc/pcie_dma_test.fdc
+	C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h/fdc/pcie_dma_test.fdc
 
 ##### SUMMARY ######################################################
 
@@ -21,10 +21,10 @@ Inapplicable constraints(except overwritten constraints):
 ********************************************
 
 define_attribute {p:button_rst_n} {PAP_IO_LOC} {M15}
-	C: ConstraintEditor-2002: [D:/fpga_rk/my_fpga_demo/pcie_dma_test_100h/fdc/pcie_dma_test.fdc(line number: 46)] | Port button_rst_n has been placed at location M15, whose type is share pin.
+	C: ConstraintEditor-2002: [C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h/fdc/pcie_dma_test.fdc(line number: 46)] | Port button_rst_n has been placed at location M15, whose type is share pin.
 
 define_attribute {p:perst_n} {PAP_IO_LOC} {M16}
-	C: ConstraintEditor-2002: [D:/fpga_rk/my_fpga_demo/pcie_dma_test_100h/fdc/pcie_dma_test.fdc(line number: 68)] | Port perst_n has been placed at location M16, whose type is share pin.
+	C: ConstraintEditor-2002: [C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h/fdc/pcie_dma_test.fdc(line number: 68)] | Port perst_n has been placed at location M16, whose type is share pin.
 
 
 Constraints with issues:

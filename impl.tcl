@@ -57,3 +57,19 @@ set_arch -family Logos2 -device PG2L100H -speedgrade -6 -package FBG484
 compile -top_module pcie_dma_test
 set_arch -family Logos2 -device PG2L100H -speedgrade -6 -package FBG484
 compile -top_module pcie_dma_test
+add_simulation "C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h/sim/tb_pcie_dma_test.v"
+set_arch -family Logos2 -device PG2L100H -speedgrade -6 -package FBG484
+compile -top_module pcie_dma_test
+set_arch -family Logos2 -device PG2L100H -speedgrade -6 -package FBG484
+compile -top_module pcie_dma_test
+set_arch -family Logos2 -device PG2L100H -speedgrade -6 -package FBG484
+compile -top_module pcie_dma_test
+set_arch -family Logos2 -device PG2L100H -speedgrade -6 -package FBG484
+compile -top_module pcie_dma_test
+set_arch -family Logos2 -device PG2L100H -speedgrade -6 -package FBG484
+compile -top_module pcie_dma_test
+synthesize -ads -selected_syn_tool_opt 2 
+dev_map 
+pnr 
+report_timing 
+gen_bit_stream -compress_bitstream true -master_configuration_clock_frequency {40M} 

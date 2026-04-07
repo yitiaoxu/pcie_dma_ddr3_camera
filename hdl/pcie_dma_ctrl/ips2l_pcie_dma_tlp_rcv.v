@@ -187,7 +187,7 @@ assign tlp_fmt    = axis_master_tdata_ff[31:29];
 assign tlp_type   = axis_master_tdata_ff[28:24];
 
 //recive mrd
-assign mrd32_rcv = ({tlp_fmt,tlp_type} == MRD_32 || {tlp_fmt,tlp_type} == MRDLK_32) && state == HEAD_RCV;
+assign mrd32_rcv = ({tlp_fmt,tlp_type} == MRD_32 || {tlp_fmt,tlp_type} == MRDLK_32) && state == HEAD_RCV; //tlp_fmt,tlp_type为头拍，该语句是为了限制头拍检测的范围，避免在传输payload时，误触发mrd32_rcv
 assign mrd64_rcv = ({tlp_fmt,tlp_type} == MRD_64 || {tlp_fmt,tlp_type} == MRDLK_64) && state == HEAD_RCV;
 assign mrd_rcv   = mrd32_rcv || mrd64_rcv;
 //recive mwr
@@ -218,7 +218,7 @@ begin
 end
 
 //tlp with payload
-always @(posedge clk or negedge rst_n)
+always @(posedge clk or negedge rst_n)  //该段代码用于检测tlp是否带有payload
 begin
     if (!rst_n)
         with_data <= 1'b0;

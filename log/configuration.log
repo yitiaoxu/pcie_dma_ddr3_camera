@@ -524,3 +524,591 @@ Cable index 0:USB Cable II/fffffffffffffffe
 [Debug] [2025-9-18 13:56:14] end to send jtag flash program cmd.
 [Debug] [2025-9-18 13:56:14] Log::Print : COMMAND[Verify Outer Flash] execute successfully, takes 3.2 secs.
 [Info] [2025-9-18 14:00:54] /***************************End Configration***************************/
+[Info] [2026-4-7 15:31:28] /***************************Start Configuration***************************/
+[Info] [2026-4-7 15:31:28] Path: F:/PDS_2022.2-SP6.4/bin
+[Info] [2026-4-7 15:31:28] Version: 146967
+[Info] [2026-4-7 15:31:29] Current Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 15:31:29] PDS Dir Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 15:32:08] Configuration is not connect with server. connect first then scan chain.
+[Debug] [2026-4-7 15:32:08] Client Local host name:xufei
+[Debug] [2026-4-7 15:32:08] Client Local Address:192.168.83.1
+[Debug] [2026-4-7 15:32:08] Client Local Address:192.168.189.1
+[Debug] [2026-4-7 15:32:08] Client Local Address:172.16.209.126
+[Debug] [2026-4-7 15:32:08] Server Address:127.0.0.1, Port:65420
+[Debug] [2026-4-7 15:32:08] Log::Print : Connecting to server[127.0.0.1 : 65420].
+[Info] [2026-4-7 15:39:31] /***************************Start Configuration***************************/
+[Info] [2026-4-7 15:39:31] Path: F:/PDS_2022.2-SP6.4/bin
+[Info] [2026-4-7 15:39:31] Version: 146967
+[Info] [2026-4-7 15:39:32] Current Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 15:39:32] PDS Dir Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 16:16:52] /***************************Start Configuration***************************/
+[Info] [2026-4-7 16:16:52] Path: F:/PDS_2022.2-SP6.4/bin
+[Info] [2026-4-7 16:16:52] Version: 146967
+[Info] [2026-4-7 16:16:53] Current Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 16:16:53] PDS Dir Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 16:16:59] Configuration is not connect with server. connect first then scan chain.
+[Debug] [2026-4-7 16:16:59] Client Local host name:xufei
+[Debug] [2026-4-7 16:16:59] Client Local Address:192.168.83.1
+[Debug] [2026-4-7 16:16:59] Client Local Address:192.168.189.1
+[Debug] [2026-4-7 16:16:59] Client Local Address:172.16.209.126
+[Debug] [2026-4-7 16:16:59] Server Address:127.0.0.1, Port:65420
+[Debug] [2026-4-7 16:16:59] Log::Print : Connecting to server[127.0.0.1 : 65420].
+[Info] [2026-4-7 16:16:59] Connect OK, Server: 127.0.0.1  Port: 65420
+[Debug] [2026-4-7 16:16:59] Finish.
+[Info] [2026-4-7 16:16:59] Connect server succeeded
+[Debug] [2026-4-7 16:16:59] Send RPC:1
+[Debug] [2026-4-7 16:16:59] Send cmd [check version information:40004] OK
+[Debug] [2026-4-7 16:16:59] Log::Print : Connect to server[127.0.0.1 : 65420] successfully.
+[Debug] [2026-4-7 16:17:01] Send RPC:2
+[Debug] [2026-4-7 16:17:01] Send cmd [get_cable_paras:40010] OK
+[Debug] [2026-4-7 16:17:01] Begin to send initialize chain cmd...
+[Debug] [2026-4-7 16:17:01] Send RPC:3
+[Debug] [2026-4-7 16:17:01] Send cmd [Open config cable:20001] OK
+[Debug] [2026-4-7 16:17:01] End to send initialize chain cmd.
+[Debug] [2026-4-7 16:17:01] COMMAND[check version information] execute successfully, takes 2.2 secs.
+[Debug] [2026-4-7 16:17:01] Log::Print : COMMAND[check version information] execute successfully, takes 2.2 secs.
+[Debug] [2026-4-7 16:17:04] COMMAND[get_cable_paras] execute successfully, takes 2.9 secs.
+[Debug] [2026-4-7 16:17:04] Log::Print : The cable List : 
+Cable index 0:USB Cable II/fffffffffffffffe 
+
+[Debug] [2026-4-7 16:17:04] Log::Print : COMMAND[get_cable_paras] execute successfully, takes 2.9 secs.
+[Debug] [2026-4-7 16:17:05] begin the exec of open cable cmd...
+[Debug] [2026-4-7 16:17:05] Begin to deal with chain from server...
+[Debug] [2026-4-7 16:17:05] Begin to set user chain...
+[Debug] [2026-4-7 16:17:05] End to set user chain.
+[Debug] [2026-4-7 16:17:05] Begin to update graphic item and tree item ...
+[Debug] [2026-4-7 16:17:05] End to update graphic item and tree item ...
+[Debug] [2026-4-7 16:17:05] Log::Print : PANGO USB CABLE II cable driver: D2XX DLL
+[Debug] [2026-4-7 16:17:05] Log::Print : PG2L100H
+[Debug] [2026-4-7 16:17:05] Log::Print : This device configure situation (done bit): 1
+[Info] [2026-4-7 16:17:34] set OpenLastPath: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h/generate_bitstream/pcie_dma_test.sbit
+[Debug] [2026-4-7 16:17:34] begin to get device info from CFG file...
+[Debug] [2026-4-7 16:17:34] end to get device info from CFG file...
+[Debug] [2026-4-7 16:17:34] Begin to update graphic item and tree item ...
+[Debug] [2026-4-7 16:17:34] End to update graphic item and tree item ...
+[Debug] [2026-4-7 16:17:34] Begin to update graphic item and tree item ...
+[Debug] [2026-4-7 16:17:34] End to update graphic item and tree item ...
+[Debug] [2026-4-7 16:17:34] End to deal wiht chain from server.
+[Debug] [2026-4-7 16:17:34] end the exec of open cable cmd.
+[Debug] [2026-4-7 16:17:34] COMMAND[Open config cable] execute successfully, takes 32.6 secs.
+[Debug] [2026-4-7 16:17:34] Log::Print : COMMAND[Open config cable] execute successfully, takes 32.6 secs.
+[Debug] [2026-4-7 16:18:48] Begin to Converte file.
+[Debug] [2026-4-7 16:20:20] begin to parse sfc file.
+[Debug] [2026-4-7 16:20:20] begin to get device info from CFG file...
+[Debug] [2026-4-7 16:20:20] end to get device info from CFG file...
+[Debug] [2026-4-7 16:20:20] begin to get device info from CFG file...
+[Debug] [2026-4-7 16:20:20] end to get device info from CFG file...
+[Debug] [2026-4-7 16:20:20] end to parse sfc file.
+[Debug] [2026-4-7 16:20:20] Log::Print : The Start Address of bit file C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h/generate_bitstream/pcie_dma_test.sbit: 0x0
+[Debug] [2026-4-7 16:20:22] End to Converte file.
+[Debug] [2026-4-7 16:21:52] Begin to send programming cmd...
+[Debug] [2026-4-7 16:21:52] Send RPC:4
+[Debug] [2026-4-7 16:21:52] Begin to send program data.
+[Debug] [2026-4-7 16:21:52] End to send program data.
+[Debug] [2026-4-7 16:21:52] Send cmd [Program:20002] OK
+[Debug] [2026-4-7 16:21:52] The value of Progress is 6
+[Debug] [2026-4-7 16:21:52] The value of Progress is 10
+[Debug] [2026-4-7 16:21:52] The value of Progress is 15
+[Debug] [2026-4-7 16:21:52] The value of Progress is 20
+[Debug] [2026-4-7 16:21:52] The value of Progress is 25
+[Debug] [2026-4-7 16:21:52] The value of Progress is 30
+[Debug] [2026-4-7 16:21:52] The value of Progress is 35
+[Debug] [2026-4-7 16:21:53] The value of Progress is 40
+[Debug] [2026-4-7 16:21:53] The value of Progress is 45
+[Debug] [2026-4-7 16:21:53] The value of Progress is 50
+[Debug] [2026-4-7 16:21:53] The value of Progress is 55
+[Debug] [2026-4-7 16:21:53] The value of Progress is 60
+[Debug] [2026-4-7 16:21:53] The value of Progress is 65
+[Debug] [2026-4-7 16:21:53] The value of Progress is 70
+[Debug] [2026-4-7 16:21:53] The value of Progress is 75
+[Debug] [2026-4-7 16:21:53] The value of Progress is 80
+[Debug] [2026-4-7 16:21:53] The value of Progress is 85
+[Debug] [2026-4-7 16:21:54] The value of Progress is 90
+[Debug] [2026-4-7 16:21:54] The value of Progress is 95
+[Debug] [2026-4-7 16:21:54] The value of Progress is 100
+[Debug] [2026-4-7 16:21:54] COMMAND[Program] execute successfully, takes 2.4 secs.
+[Debug] [2026-4-7 16:21:54] End to send programming cmd.
+[Debug] [2026-4-7 16:21:54] Log::Print : The done bit is 1
+[Debug] [2026-4-7 16:21:54] Log::Print : COMMAND[Program] execute successfully, takes 2.4 secs.
+[Debug] [2026-4-7 16:34:45] Begin to send scan outer flash cmd...
+[Debug] [2026-4-7 16:34:45] Send RPC:5
+[Debug] [2026-4-7 16:34:45] Send cmd [Scan Outer SPI Flash:20300] OK
+[Debug] [2026-4-7 16:34:45] End to send scan outer flash cmd.
+[Error] [2026-4-7 16:34:46] fail to exec Scan Outer SPI Flash cmd...
+[Error] [2026-4-7 16:34:46] MsgOut: JtagServer-0336: Flash id is 0x1c7118, maybe the clock frequency is high or this flash is not supported, please reduce the clock frequency of cable or replace with other flash.
+[Error] [2026-4-7 16:34:46] MsgOut: Configuration-0008: The command 'Scan Outer SPI Flash' execute fail.
+[Debug] [2026-4-7 16:35:09] Begin to send programming cmd...
+[Debug] [2026-4-7 16:35:09] Send RPC:6
+[Debug] [2026-4-7 16:35:09] Begin to send program data.
+[Debug] [2026-4-7 16:35:09] End to send program data.
+[Debug] [2026-4-7 16:35:09] Send cmd [Program:20002] OK
+[Debug] [2026-4-7 16:35:10] The value of Progress is 6
+[Debug] [2026-4-7 16:35:10] The value of Progress is 10
+[Debug] [2026-4-7 16:35:10] The value of Progress is 15
+[Debug] [2026-4-7 16:35:10] The value of Progress is 20
+[Debug] [2026-4-7 16:35:10] The value of Progress is 25
+[Debug] [2026-4-7 16:35:10] The value of Progress is 30
+[Debug] [2026-4-7 16:35:10] The value of Progress is 35
+[Debug] [2026-4-7 16:35:10] The value of Progress is 40
+[Debug] [2026-4-7 16:35:10] The value of Progress is 45
+[Debug] [2026-4-7 16:35:11] The value of Progress is 50
+[Debug] [2026-4-7 16:35:11] The value of Progress is 55
+[Debug] [2026-4-7 16:35:11] The value of Progress is 60
+[Debug] [2026-4-7 16:35:11] The value of Progress is 65
+[Debug] [2026-4-7 16:35:11] The value of Progress is 70
+[Debug] [2026-4-7 16:35:11] The value of Progress is 75
+[Debug] [2026-4-7 16:35:11] The value of Progress is 80
+[Debug] [2026-4-7 16:35:11] The value of Progress is 85
+[Debug] [2026-4-7 16:35:11] The value of Progress is 90
+[Debug] [2026-4-7 16:35:11] The value of Progress is 95
+[Debug] [2026-4-7 16:35:12] The value of Progress is 100
+[Debug] [2026-4-7 16:35:12] COMMAND[Program] execute successfully, takes 2.4 secs.
+[Debug] [2026-4-7 16:35:12] End to send programming cmd.
+[Debug] [2026-4-7 16:35:12] Log::Print : The done bit is 1
+[Debug] [2026-4-7 16:35:12] Log::Print : COMMAND[Program] execute successfully, takes 2.4 secs.
+[Info] [2026-4-7 16:36:59] /***************************End Configration***************************/
+[Info] [2026-4-7 16:45:56] /***************************Start Configuration***************************/
+[Info] [2026-4-7 16:45:56] Path: F:/PDS_2022.2-SP6.4/bin
+[Info] [2026-4-7 16:45:56] Version: 146967
+[Info] [2026-4-7 16:45:57] Current Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 16:45:57] PDS Dir Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 16:46:13] Configuration is not connect with server. connect first then scan chain.
+[Info] [2026-4-7 16:50:49] /***************************Start Configuration***************************/
+[Info] [2026-4-7 16:50:49] Path: F:/PDS_2022.2-SP6.4/bin
+[Info] [2026-4-7 16:50:49] Version: 146967
+[Info] [2026-4-7 16:50:50] Current Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 16:50:50] PDS Dir Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 16:51:31] Configuration is not connect with server. connect first then scan chain.
+[Debug] [2026-4-7 16:51:31] Client Local host name:xufei
+[Debug] [2026-4-7 16:51:31] Client Local Address:192.168.83.1
+[Debug] [2026-4-7 16:51:31] Client Local Address:192.168.189.1
+[Debug] [2026-4-7 16:51:31] Client Local Address:172.16.209.126
+[Debug] [2026-4-7 16:51:31] Server Address:127.0.0.1, Port:65420
+[Debug] [2026-4-7 16:51:31] Log::Print : Connecting to server[127.0.0.1 : 65420].
+[Info] [2026-4-7 16:51:32] Connect OK, Server: 127.0.0.1  Port: 65420
+[Debug] [2026-4-7 16:51:32] Finish.
+[Info] [2026-4-7 16:51:32] Connect server succeeded
+[Debug] [2026-4-7 16:51:32] Send RPC:1
+[Debug] [2026-4-7 16:51:32] Send cmd [check version information:40004] OK
+[Debug] [2026-4-7 16:51:32] Log::Print : Connect to server[127.0.0.1 : 65420] successfully.
+[Debug] [2026-4-7 16:51:35] Send RPC:2
+[Debug] [2026-4-7 16:51:35] Send cmd [get_cable_paras:40010] OK
+[Debug] [2026-4-7 16:51:35] Begin to send initialize chain cmd...
+[Debug] [2026-4-7 16:51:35] Send RPC:3
+[Debug] [2026-4-7 16:51:35] Send cmd [Open config cable:20001] OK
+[Debug] [2026-4-7 16:51:35] End to send initialize chain cmd.
+[Debug] [2026-4-7 16:51:35] COMMAND[check version information] execute successfully, takes 3.9 secs.
+[Debug] [2026-4-7 16:51:35] Log::Print : COMMAND[check version information] execute successfully, takes 3.9 secs.
+[Debug] [2026-4-7 16:51:40] COMMAND[get_cable_paras] execute successfully, takes 4.8 secs.
+[Debug] [2026-4-7 16:51:40] Log::Print : The cable List : 
+
+[Debug] [2026-4-7 16:51:40] Log::Print : COMMAND[get_cable_paras] execute successfully, takes 4.8 secs.
+[Error] [2026-4-7 16:51:40] fail to exec Open config cable cmd...
+[Error] [2026-4-7 16:51:40] MsgOut: JtagServer-0306: No devices detected while scanning the JTAG chain, failed detecting JTAG device chain.
+[Warn] [2026-4-7 16:51:40] MsgOut: Please check the device power, cable connection situation and whether put the chip in the right way or not.
+   If these do not work, try to restart the software.
+[Error] [2026-4-7 16:51:40] MsgOut: Configuration-0008: The command 'Open config cable' execute fail.
+[Debug] [2026-4-7 16:52:04] Begin to send initialize chain cmd...
+[Debug] [2026-4-7 16:52:04] Send RPC:4
+[Debug] [2026-4-7 16:52:04] Send cmd [Open config cable:20001] OK
+[Debug] [2026-4-7 16:52:04] End to send initialize chain cmd.
+[Error] [2026-4-7 16:52:04] fail to exec Open config cable cmd...
+[Error] [2026-4-7 16:52:04] MsgOut: JtagServer-0306: No devices detected while scanning the JTAG chain, failed detecting JTAG device chain.
+[Warn] [2026-4-7 16:52:04] MsgOut: Please check the device power, cable connection situation and whether put the chip in the right way or not.
+   If these do not work, try to restart the software.
+[Error] [2026-4-7 16:52:04] MsgOut: Configuration-0008: The command 'Open config cable' execute fail.
+[Debug] [2026-4-7 16:52:16] Begin to send initialize chain cmd...
+[Debug] [2026-4-7 16:52:16] Send RPC:5
+[Debug] [2026-4-7 16:52:16] Send cmd [Open config cable:20001] OK
+[Debug] [2026-4-7 16:52:16] End to send initialize chain cmd.
+[Error] [2026-4-7 16:52:16] fail to exec Open config cable cmd...
+[Error] [2026-4-7 16:52:16] MsgOut: JtagServer-0306: No devices detected while scanning the JTAG chain, failed detecting JTAG device chain.
+[Warn] [2026-4-7 16:52:16] MsgOut: Please check the device power, cable connection situation and whether put the chip in the right way or not.
+   If these do not work, try to restart the software.
+[Error] [2026-4-7 16:52:16] MsgOut: Configuration-0008: The command 'Open config cable' execute fail.
+[Debug] [2026-4-7 16:52:19] Begin to send initialize chain cmd...
+[Debug] [2026-4-7 16:52:19] Send RPC:6
+[Debug] [2026-4-7 16:52:19] Send cmd [Open config cable:20001] OK
+[Debug] [2026-4-7 16:52:19] End to send initialize chain cmd.
+[Error] [2026-4-7 16:52:19] fail to exec Open config cable cmd...
+[Error] [2026-4-7 16:52:19] MsgOut: JtagServer-0306: No devices detected while scanning the JTAG chain, failed detecting JTAG device chain.
+[Warn] [2026-4-7 16:52:19] MsgOut: Please check the device power, cable connection situation and whether put the chip in the right way or not.
+   If these do not work, try to restart the software.
+[Error] [2026-4-7 16:52:19] MsgOut: Configuration-0008: The command 'Open config cable' execute fail.
+[Info] [2026-4-7 16:52:24] /***************************End Configration***************************/
+[Info] [2026-4-7 16:52:26] /***************************Start Configuration***************************/
+[Info] [2026-4-7 16:52:26] Path: F:/PDS_2022.2-SP6.4/bin
+[Info] [2026-4-7 16:52:26] Version: 146967
+[Info] [2026-4-7 16:52:27] Current Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 16:52:27] PDS Dir Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 17:16:21] /***************************Start Configuration***************************/
+[Info] [2026-4-7 17:16:21] Path: F:/PDS_2022.2-SP6.4/bin
+[Info] [2026-4-7 17:16:21] Version: 146967
+[Info] [2026-4-7 17:16:22] Current Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 17:16:22] PDS Dir Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 17:37:47] /***************************Start Configuration***************************/
+[Info] [2026-4-7 17:37:47] Path: F:/PDS_2022.2-SP6.4/bin
+[Info] [2026-4-7 17:37:47] Version: 146967
+[Info] [2026-4-7 17:37:48] Current Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 17:37:48] PDS Dir Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 17:37:52] Configuration is not connect with server. connect first then scan chain.
+[Debug] [2026-4-7 17:37:53] Client Local host name:xufei
+[Debug] [2026-4-7 17:37:53] Client Local Address:192.168.83.1
+[Debug] [2026-4-7 17:37:53] Client Local Address:192.168.189.1
+[Debug] [2026-4-7 17:37:53] Client Local Address:172.16.209.126
+[Debug] [2026-4-7 17:37:53] Server Address:127.0.0.1, Port:65420
+[Debug] [2026-4-7 17:37:53] Log::Print : Connecting to server[127.0.0.1 : 65420].
+[Info] [2026-4-7 17:37:53] Connect OK, Server: 127.0.0.1  Port: 65420
+[Debug] [2026-4-7 17:37:53] Finish.
+[Info] [2026-4-7 17:37:53] Connect server succeeded
+[Debug] [2026-4-7 17:37:53] Send RPC:1
+[Debug] [2026-4-7 17:37:53] Send cmd [check version information:40004] OK
+[Debug] [2026-4-7 17:37:53] Log::Print : Connect to server[127.0.0.1 : 65420] successfully.
+[Debug] [2026-4-7 17:37:56] Send RPC:2
+[Debug] [2026-4-7 17:37:56] Send cmd [get_cable_paras:40010] OK
+[Debug] [2026-4-7 17:37:56] Begin to send initialize chain cmd...
+[Debug] [2026-4-7 17:37:56] Send RPC:3
+[Debug] [2026-4-7 17:37:56] Send cmd [Open config cable:20001] OK
+[Debug] [2026-4-7 17:37:56] End to send initialize chain cmd.
+[Debug] [2026-4-7 17:37:56] COMMAND[check version information] execute successfully, takes 2.8 secs.
+[Debug] [2026-4-7 17:37:56] Log::Print : COMMAND[check version information] execute successfully, takes 2.8 secs.
+[Debug] [2026-4-7 17:37:59] COMMAND[get_cable_paras] execute successfully, takes 3.5 secs.
+[Debug] [2026-4-7 17:37:59] Log::Print : The cable List : 
+Cable index 0:USB Cable II/fffffffffffffffe 
+
+[Debug] [2026-4-7 17:37:59] Log::Print : COMMAND[get_cable_paras] execute successfully, takes 3.5 secs.
+[Debug] [2026-4-7 17:38:00] begin the exec of open cable cmd...
+[Debug] [2026-4-7 17:38:00] Begin to deal with chain from server...
+[Debug] [2026-4-7 17:38:00] Begin to set user chain...
+[Debug] [2026-4-7 17:38:00] End to set user chain.
+[Debug] [2026-4-7 17:38:00] Begin to update graphic item and tree item ...
+[Debug] [2026-4-7 17:38:00] End to update graphic item and tree item ...
+[Debug] [2026-4-7 17:38:00] Log::Print : PANGO USB CABLE II cable driver: D2XX DLL
+[Debug] [2026-4-7 17:38:00] Log::Print : PG2L100H
+[Debug] [2026-4-7 17:38:00] Log::Print : This device configure situation (done bit): 1
+[Info] [2026-4-7 17:38:02] set OpenLastPath: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h/generate_bitstream/pcie_dma_test.sbit
+[Debug] [2026-4-7 17:38:02] begin to get device info from CFG file...
+[Debug] [2026-4-7 17:38:02] end to get device info from CFG file...
+[Debug] [2026-4-7 17:38:02] Begin to update graphic item and tree item ...
+[Debug] [2026-4-7 17:38:02] End to update graphic item and tree item ...
+[Debug] [2026-4-7 17:38:02] Begin to update graphic item and tree item ...
+[Debug] [2026-4-7 17:38:02] End to update graphic item and tree item ...
+[Debug] [2026-4-7 17:38:02] End to deal wiht chain from server.
+[Debug] [2026-4-7 17:38:02] end the exec of open cable cmd.
+[Debug] [2026-4-7 17:38:02] COMMAND[Open config cable] execute successfully, takes 6.4 secs.
+[Debug] [2026-4-7 17:38:02] Log::Print : COMMAND[Open config cable] execute successfully, takes 6.4 secs.
+[Debug] [2026-4-7 17:38:04] Begin to send programming cmd...
+[Debug] [2026-4-7 17:38:04] Send RPC:4
+[Debug] [2026-4-7 17:38:04] Begin to send program data.
+[Debug] [2026-4-7 17:38:04] End to send program data.
+[Debug] [2026-4-7 17:38:04] Send cmd [Program:20002] OK
+[Debug] [2026-4-7 17:38:04] The value of Progress is 6
+[Debug] [2026-4-7 17:38:04] The value of Progress is 10
+[Debug] [2026-4-7 17:38:04] The value of Progress is 15
+[Debug] [2026-4-7 17:38:04] The value of Progress is 20
+[Debug] [2026-4-7 17:38:05] The value of Progress is 25
+[Debug] [2026-4-7 17:38:05] The value of Progress is 30
+[Debug] [2026-4-7 17:38:05] The value of Progress is 35
+[Debug] [2026-4-7 17:38:05] The value of Progress is 40
+[Debug] [2026-4-7 17:38:05] The value of Progress is 45
+[Debug] [2026-4-7 17:38:05] The value of Progress is 50
+[Debug] [2026-4-7 17:38:05] The value of Progress is 55
+[Debug] [2026-4-7 17:38:05] The value of Progress is 60
+[Debug] [2026-4-7 17:38:05] The value of Progress is 65
+[Debug] [2026-4-7 17:38:06] The value of Progress is 70
+[Debug] [2026-4-7 17:38:06] The value of Progress is 75
+[Debug] [2026-4-7 17:38:06] The value of Progress is 80
+[Debug] [2026-4-7 17:38:06] The value of Progress is 85
+[Debug] [2026-4-7 17:38:06] The value of Progress is 90
+[Debug] [2026-4-7 17:38:06] The value of Progress is 95
+[Debug] [2026-4-7 17:38:06] The value of Progress is 100
+[Debug] [2026-4-7 17:38:06] COMMAND[Program] execute successfully, takes 2.4 secs.
+[Debug] [2026-4-7 17:38:06] End to send programming cmd.
+[Debug] [2026-4-7 17:38:06] Log::Print : The done bit is 1
+[Debug] [2026-4-7 17:38:06] Log::Print : COMMAND[Program] execute successfully, takes 2.4 secs.
+[Info] [2026-4-7 17:38:15] /***************************End Configration***************************/
+[Info] [2026-4-7 19:20:07] /***************************Start Configuration***************************/
+[Info] [2026-4-7 19:20:07] Path: F:/PDS_2022.2-SP6.4/bin
+[Info] [2026-4-7 19:20:07] Version: 146967
+[Info] [2026-4-7 19:20:08] Current Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 19:20:08] PDS Dir Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 19:20:16] Configuration is not connect with server. connect first then scan chain.
+[Debug] [2026-4-7 19:20:17] Client Local host name:xufei
+[Debug] [2026-4-7 19:20:17] Client Local Address:192.168.83.1
+[Debug] [2026-4-7 19:20:17] Client Local Address:192.168.189.1
+[Debug] [2026-4-7 19:20:17] Client Local Address:172.16.209.126
+[Debug] [2026-4-7 19:20:17] Server Address:127.0.0.1, Port:65420
+[Debug] [2026-4-7 19:20:17] Log::Print : Connecting to server[127.0.0.1 : 65420].
+[Info] [2026-4-7 19:20:17] Connect OK, Server: 127.0.0.1  Port: 65420
+[Debug] [2026-4-7 19:20:17] Finish.
+[Info] [2026-4-7 19:20:17] Connect server succeeded
+[Debug] [2026-4-7 19:20:17] Send RPC:1
+[Debug] [2026-4-7 19:20:17] Send cmd [check version information:40004] OK
+[Debug] [2026-4-7 19:20:17] Log::Print : Connect to server[127.0.0.1 : 65420] successfully.
+[Debug] [2026-4-7 19:20:19] Send RPC:2
+[Debug] [2026-4-7 19:20:19] Send cmd [get_cable_paras:40010] OK
+[Debug] [2026-4-7 19:20:19] Begin to send initialize chain cmd...
+[Debug] [2026-4-7 19:20:19] Send RPC:3
+[Debug] [2026-4-7 19:20:19] Send cmd [Open config cable:20001] OK
+[Debug] [2026-4-7 19:20:19] End to send initialize chain cmd.
+[Debug] [2026-4-7 19:20:19] COMMAND[check version information] execute successfully, takes 2.5 secs.
+[Debug] [2026-4-7 19:20:19] Log::Print : COMMAND[check version information] execute successfully, takes 2.5 secs.
+[Debug] [2026-4-7 19:20:23] COMMAND[get_cable_paras] execute successfully, takes 3.2 secs.
+[Debug] [2026-4-7 19:20:23] Log::Print : The cable List : 
+Cable index 0:USB Cable II/fffffffffffffffe 
+
+[Debug] [2026-4-7 19:20:23] Log::Print : COMMAND[get_cable_paras] execute successfully, takes 3.2 secs.
+[Debug] [2026-4-7 19:20:23] begin the exec of open cable cmd...
+[Debug] [2026-4-7 19:20:23] Begin to deal with chain from server...
+[Debug] [2026-4-7 19:20:23] Begin to set user chain...
+[Debug] [2026-4-7 19:20:23] End to set user chain.
+[Debug] [2026-4-7 19:20:23] Begin to update graphic item and tree item ...
+[Debug] [2026-4-7 19:20:23] End to update graphic item and tree item ...
+[Debug] [2026-4-7 19:20:23] Log::Print : PANGO USB CABLE II cable driver: D2XX DLL
+[Debug] [2026-4-7 19:20:23] Log::Print : PG2L100H
+[Debug] [2026-4-7 19:20:23] Log::Print : This device configure situation (done bit): 1
+[Info] [2026-4-7 19:20:51] set OpenLastPath: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h/generate_bitstream/pcie_dma_test.sbit
+[Debug] [2026-4-7 19:20:51] begin to get device info from CFG file...
+[Debug] [2026-4-7 19:20:51] end to get device info from CFG file...
+[Debug] [2026-4-7 19:20:51] Begin to update graphic item and tree item ...
+[Debug] [2026-4-7 19:20:51] End to update graphic item and tree item ...
+[Debug] [2026-4-7 19:20:51] Begin to update graphic item and tree item ...
+[Debug] [2026-4-7 19:20:51] End to update graphic item and tree item ...
+[Debug] [2026-4-7 19:20:51] End to deal wiht chain from server.
+[Debug] [2026-4-7 19:20:51] end the exec of open cable cmd.
+[Debug] [2026-4-7 19:20:51] COMMAND[Open config cable] execute successfully, takes 31.7 secs.
+[Debug] [2026-4-7 19:20:51] Log::Print : COMMAND[Open config cable] execute successfully, takes 31.7 secs.
+[Debug] [2026-4-7 19:21:18] Begin to Converte file.
+[Debug] [2026-4-7 19:24:14] begin to parse sfc file.
+[Debug] [2026-4-7 19:24:14] begin to get device info from CFG file...
+[Debug] [2026-4-7 19:24:14] end to get device info from CFG file...
+[Debug] [2026-4-7 19:24:14] begin to get device info from CFG file...
+[Debug] [2026-4-7 19:24:14] end to get device info from CFG file...
+[Debug] [2026-4-7 19:24:14] end to parse sfc file.
+[Debug] [2026-4-7 19:24:14] Log::Print : The Start Address of bit file C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h/generate_bitstream/pcie_dma_test.sbit: 0x0
+[Debug] [2026-4-7 19:24:17] End to Converte file.
+[Debug] [2026-4-7 19:24:30] Begin to send scan outer flash cmd...
+[Debug] [2026-4-7 19:24:30] Send RPC:4
+[Debug] [2026-4-7 19:24:30] Send cmd [Scan Outer SPI Flash:20300] OK
+[Debug] [2026-4-7 19:24:30] End to send scan outer flash cmd.
+[Error] [2026-4-7 19:24:30] fail to exec Scan Outer SPI Flash cmd...
+[Error] [2026-4-7 19:24:30] MsgOut: JtagServer-0336: Flash id is 0x1c7118, maybe the clock frequency is high or this flash is not supported, please reduce the clock frequency of cable or replace with other flash.
+[Error] [2026-4-7 19:24:30] MsgOut: Configuration-0008: The command 'Scan Outer SPI Flash' execute fail.
+[Debug] [2026-4-7 19:30:03] Begin to operate flash.
+[Debug] [2026-4-7 19:30:03] End to operate flash.
+[Debug] [2026-4-7 19:32:19] Begin to operate flash.
+[Debug] [2026-4-7 19:32:19] End to operate flash.
+[Debug] [2026-4-7 19:32:40] Send RPC:5
+[Debug] [2026-4-7 19:32:40] Send cmd [Update user flash device:20073] OK
+[Debug] [2026-4-7 19:32:40] COMMAND[Update user flash device] execute successfully, takes 0.0 secs.
+[Debug] [2026-4-7 19:32:40] Log::Print : COMMAND[Update user flash device] execute successfully, takes 0.0 secs.
+[Debug] [2026-4-7 19:33:09] Begin to send scan outer flash cmd...
+[Debug] [2026-4-7 19:33:09] Send RPC:6
+[Debug] [2026-4-7 19:33:09] Send cmd [Scan Outer SPI Flash:20300] OK
+[Debug] [2026-4-7 19:33:09] End to send scan outer flash cmd.
+[Error] [2026-4-7 19:33:10] fail to exec Scan Outer SPI Flash cmd...
+[Error] [2026-4-7 19:33:10] MsgOut: JtagServer-0336: Flash id is 0x0, maybe the clock frequency is high or this flash is not supported, please reduce the clock frequency of cable or replace with other flash.
+[Error] [2026-4-7 19:33:10] MsgOut: Configuration-0008: The command 'Scan Outer SPI Flash' execute fail.
+[Debug] [2026-4-7 19:33:34] Begin to operate flash.
+[Debug] [2026-4-7 19:33:34] End to operate flash.
+[Debug] [2026-4-7 19:40:10] Begin to send scan outer flash cmd...
+[Debug] [2026-4-7 19:40:10] Send RPC:7
+[Debug] [2026-4-7 19:40:10] Send cmd [Scan Outer SPI Flash:20300] OK
+[Debug] [2026-4-7 19:40:10] End to send scan outer flash cmd.
+[Error] [2026-4-7 19:40:11] fail to exec Scan Outer SPI Flash cmd...
+[Error] [2026-4-7 19:40:11] MsgOut: JtagServer-0336: Flash id is 0x0, maybe the clock frequency is high or this flash is not supported, please reduce the clock frequency of cable or replace with other flash.
+[Error] [2026-4-7 19:40:11] MsgOut: Configuration-0008: The command 'Scan Outer SPI Flash' execute fail.
+[Info] [2026-4-7 19:40:20] /***************************End Configration***************************/
+[Info] [2026-4-7 19:40:26] /***************************Start Configuration***************************/
+[Info] [2026-4-7 19:40:26] Path: F:/PDS_2022.2-SP6.4/bin
+[Info] [2026-4-7 19:40:26] Version: 146967
+[Info] [2026-4-7 19:40:27] Current Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 19:40:27] PDS Dir Path: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h
+[Info] [2026-4-7 19:40:33] Configuration is not connect with server. connect first then scan chain.
+[Debug] [2026-4-7 19:40:33] Client Local host name:xufei
+[Debug] [2026-4-7 19:40:33] Client Local Address:192.168.83.1
+[Debug] [2026-4-7 19:40:33] Client Local Address:192.168.189.1
+[Debug] [2026-4-7 19:40:33] Client Local Address:172.16.209.126
+[Debug] [2026-4-7 19:40:33] Server Address:127.0.0.1, Port:65420
+[Debug] [2026-4-7 19:40:33] Log::Print : Connecting to server[127.0.0.1 : 65420].
+[Info] [2026-4-7 19:40:34] Connect OK, Server: 127.0.0.1  Port: 65420
+[Debug] [2026-4-7 19:40:34] Finish.
+[Info] [2026-4-7 19:40:34] Connect server succeeded
+[Debug] [2026-4-7 19:40:34] Send RPC:1
+[Debug] [2026-4-7 19:40:34] Send cmd [check version information:40004] OK
+[Debug] [2026-4-7 19:40:34] Log::Print : Connect to server[127.0.0.1 : 65420] successfully.
+[Debug] [2026-4-7 19:40:36] Send RPC:2
+[Debug] [2026-4-7 19:40:36] Send cmd [get_cable_paras:40010] OK
+[Debug] [2026-4-7 19:40:36] Begin to send initialize chain cmd...
+[Debug] [2026-4-7 19:40:36] Send RPC:3
+[Debug] [2026-4-7 19:40:36] Send cmd [Open config cable:20001] OK
+[Debug] [2026-4-7 19:40:36] End to send initialize chain cmd.
+[Debug] [2026-4-7 19:40:36] COMMAND[check version information] execute successfully, takes 2.4 secs.
+[Debug] [2026-4-7 19:40:36] Log::Print : COMMAND[check version information] execute successfully, takes 2.4 secs.
+[Debug] [2026-4-7 19:40:40] COMMAND[get_cable_paras] execute successfully, takes 3.3 secs.
+[Debug] [2026-4-7 19:40:40] Log::Print : The cable List : 
+Cable index 0:USB Cable II/fffffffffffffffe 
+
+[Debug] [2026-4-7 19:40:40] Log::Print : COMMAND[get_cable_paras] execute successfully, takes 3.3 secs.
+[Debug] [2026-4-7 19:40:40] begin the exec of open cable cmd...
+[Debug] [2026-4-7 19:40:40] Begin to deal with chain from server...
+[Debug] [2026-4-7 19:40:40] Begin to set user chain...
+[Debug] [2026-4-7 19:40:40] End to set user chain.
+[Debug] [2026-4-7 19:40:40] Begin to update graphic item and tree item ...
+[Debug] [2026-4-7 19:40:40] End to update graphic item and tree item ...
+[Debug] [2026-4-7 19:40:40] Log::Print : PANGO USB CABLE II cable driver: D2XX DLL
+[Debug] [2026-4-7 19:40:40] Log::Print : PG2L100H
+[Debug] [2026-4-7 19:40:40] Log::Print : This device configure situation (done bit): 1
+[Info] [2026-4-7 19:40:42] set OpenLastPath: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h/generate_bitstream/pcie_dma_test.sbit
+[Debug] [2026-4-7 19:40:42] begin to get device info from CFG file...
+[Debug] [2026-4-7 19:40:42] end to get device info from CFG file...
+[Debug] [2026-4-7 19:40:42] Begin to update graphic item and tree item ...
+[Debug] [2026-4-7 19:40:42] End to update graphic item and tree item ...
+[Debug] [2026-4-7 19:40:42] Begin to update graphic item and tree item ...
+[Debug] [2026-4-7 19:40:42] End to update graphic item and tree item ...
+[Debug] [2026-4-7 19:40:42] End to deal wiht chain from server.
+[Debug] [2026-4-7 19:40:42] end the exec of open cable cmd.
+[Debug] [2026-4-7 19:40:42] COMMAND[Open config cable] execute successfully, takes 6.2 secs.
+[Debug] [2026-4-7 19:40:42] Log::Print : COMMAND[Open config cable] execute successfully, takes 6.2 secs.
+[Debug] [2026-4-7 19:40:49] Begin to send scan outer flash cmd...
+[Debug] [2026-4-7 19:40:49] Send RPC:4
+[Debug] [2026-4-7 19:40:49] Send cmd [Scan Outer SPI Flash:20300] OK
+[Debug] [2026-4-7 19:40:49] End to send scan outer flash cmd.
+[Debug] [2026-4-7 19:40:50] begin to exec scan jtag flash cmd...
+[Debug] [2026-4-7 19:40:50] Begin to initialize JtagFlash for selected FPGA Device...
+[Debug] [2026-4-7 19:40:50] Begin to update graphic item and tree item ...
+[Debug] [2026-4-7 19:40:50] End to update graphic item and tree item ...
+[Info] [2026-4-7 19:40:52] set OpenLastPath: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h/generate_bitstream/pcie_dma_test.sfc
+[Debug] [2026-4-7 19:40:52] begin to check SFC File and Flash Device Read Mode.
+[Debug] [2026-4-7 19:40:52] end to check SFC File and Flash Device Read Mode.
+[Debug] [2026-4-7 19:40:52] Begin to update graphic item and tree item ...
+[Debug] [2026-4-7 19:40:52] End to update graphic item and tree item ...
+[Debug] [2026-4-7 19:40:52] End to initialize OuterFlash for selected FPGA Device...
+[Debug] [2026-4-7 19:40:52] end to exec scan jtag flash cmd...
+[Debug] [2026-4-7 19:40:52] COMMAND[Scan Outer SPI Flash] execute successfully, takes 2.8 secs.
+[Debug] [2026-4-7 19:40:52] Log::Print : COMMAND[Scan Outer SPI Flash] execute successfully, takes 2.8 secs.
+[Debug] [2026-4-7 19:41:18] Begin to operate flash.
+[Debug] [2026-4-7 19:41:18] End to operate flash.
+[Debug] [2026-4-7 19:41:40] Begin to Converte file.
+[Debug] [2026-4-7 19:42:03] begin to parse sfc file.
+[Debug] [2026-4-7 19:42:03] begin to get device info from CFG file...
+[Debug] [2026-4-7 19:42:03] end to get device info from CFG file...
+[Debug] [2026-4-7 19:42:03] begin to get device info from CFG file...
+[Debug] [2026-4-7 19:42:03] end to get device info from CFG file...
+[Debug] [2026-4-7 19:42:03] end to parse sfc file.
+[Debug] [2026-4-7 19:42:03] Log::Print : The Start Address of bit file C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h/generate_bitstream/pcie_dma_test.sbit: 0x0
+[Debug] [2026-4-7 19:42:04] End to Converte file.
+[Debug] [2026-4-7 19:42:24] Begin to send scan outer flash cmd...
+[Debug] [2026-4-7 19:42:24] Send RPC:5
+[Debug] [2026-4-7 19:42:24] Send cmd [Scan Outer SPI Flash:20300] OK
+[Debug] [2026-4-7 19:42:24] End to send scan outer flash cmd.
+[Debug] [2026-4-7 19:42:24] begin to exec scan jtag flash cmd...
+[Debug] [2026-4-7 19:42:24] Begin to initialize JtagFlash for selected FPGA Device...
+[Debug] [2026-4-7 19:42:24] Begin to update graphic item and tree item ...
+[Debug] [2026-4-7 19:42:24] End to update graphic item and tree item ...
+[Info] [2026-4-7 19:42:26] set OpenLastPath: C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h/generate_bitstream/pcie_dma_test.sfc
+[Debug] [2026-4-7 19:42:26] begin to check SFC File and Flash Device Read Mode.
+[Debug] [2026-4-7 19:42:26] end to check SFC File and Flash Device Read Mode.
+[Debug] [2026-4-7 19:42:26] Begin to update graphic item and tree item ...
+[Debug] [2026-4-7 19:42:26] End to update graphic item and tree item ...
+[Debug] [2026-4-7 19:42:26] End to initialize OuterFlash for selected FPGA Device...
+[Debug] [2026-4-7 19:42:26] end to exec scan jtag flash cmd...
+[Debug] [2026-4-7 19:42:26] COMMAND[Scan Outer SPI Flash] execute successfully, takes 2.3 secs.
+[Debug] [2026-4-7 19:42:26] Log::Print : COMMAND[Scan Outer SPI Flash] execute successfully, takes 2.3 secs.
+[Debug] [2026-4-7 19:42:40] begin to send promgram jtag flash cmd.
+[Debug] [2026-4-7 19:42:40] begin to send jtag flash erase cmd
+[Debug] [2026-4-7 19:42:40] Send RPC:6
+[Debug] [2026-4-7 19:42:40] Begin to send embed flash erase data.
+[Debug] [2026-4-7 19:42:40] Begin to send flash erase data.
+[Debug] [2026-4-7 19:42:40] End to send flash erase data.
+[Debug] [2026-4-7 19:42:40] End to send embed flash erase data.
+[Debug] [2026-4-7 19:42:40] Send cmd [Erase Outer Flash:20302] OK
+[Debug] [2026-4-7 19:42:40] Log::Print : The start address of operating flash is 0x0.
+[Debug] [2026-4-7 19:42:40] The value of Progress is 1
+[Debug] [2026-4-7 19:42:42] The value of Progress is 7
+[Debug] [2026-4-7 19:42:42] The value of Progress is 10
+[Debug] [2026-4-7 19:42:43] The value of Progress is 15
+[Debug] [2026-4-7 19:42:44] The value of Progress is 21
+[Debug] [2026-4-7 19:42:45] The value of Progress is 26
+[Debug] [2026-4-7 19:42:45] The value of Progress is 31
+[Debug] [2026-4-7 19:42:46] The value of Progress is 36
+[Debug] [2026-4-7 19:42:47] The value of Progress is 42
+[Debug] [2026-4-7 19:42:48] The value of Progress is 47
+[Debug] [2026-4-7 19:42:48] The value of Progress is 50
+[Debug] [2026-4-7 19:42:49] The value of Progress is 55
+[Debug] [2026-4-7 19:42:50] The value of Progress is 60
+[Debug] [2026-4-7 19:42:51] The value of Progress is 65
+[Debug] [2026-4-7 19:42:52] The value of Progress is 71
+[Debug] [2026-4-7 19:42:52] The value of Progress is 76
+[Debug] [2026-4-7 19:42:53] The value of Progress is 81
+[Debug] [2026-4-7 19:42:54] The value of Progress is 86
+[Debug] [2026-4-7 19:42:55] The value of Progress is 92
+[Debug] [2026-4-7 19:42:56] The value of Progress is 97
+[Debug] [2026-4-7 19:42:56] The value of Progress is 100
+[Debug] [2026-4-7 19:42:56] COMMAND[Erase Outer Flash] execute finish, takes 16.0 secs.
+[Debug] [2026-4-7 19:42:56] end to send jtag flash erase cmd.
+[Debug] [2026-4-7 19:42:56] Send RPC:7
+[Debug] [2026-4-7 19:42:56] Begin to send jtag flash program data.
+[Debug] [2026-4-7 19:42:56] Begin to send flash program data.
+[Debug] [2026-4-7 19:42:56] End to send flash program data.
+[Debug] [2026-4-7 19:42:56] End to send embed flash program data.
+[Debug] [2026-4-7 19:42:56] Send cmd [Program Outer Flash:20301] OK
+[Debug] [2026-4-7 19:42:56] Log::Print : COMMAND[Erase Outer Flash] execute finish, takes 16.0 secs.
+[Debug] [2026-4-7 19:42:56] Log::Print : The start address of operating flash is 0x0.
+[Debug] [2026-4-7 19:42:56] The value of Progress is 1
+[Debug] [2026-4-7 19:42:58] The value of Progress is 6
+[Debug] [2026-4-7 19:43:00] The value of Progress is 10
+[Debug] [2026-4-7 19:43:02] The value of Progress is 15
+[Debug] [2026-4-7 19:43:04] The value of Progress is 20
+[Debug] [2026-4-7 19:43:06] The value of Progress is 25
+[Debug] [2026-4-7 19:43:08] The value of Progress is 30
+[Debug] [2026-4-7 19:43:10] The value of Progress is 35
+[Debug] [2026-4-7 19:43:12] The value of Progress is 40
+[Debug] [2026-4-7 19:43:14] The value of Progress is 45
+[Debug] [2026-4-7 19:43:16] The value of Progress is 50
+[Debug] [2026-4-7 19:43:18] The value of Progress is 55
+[Debug] [2026-4-7 19:43:20] The value of Progress is 60
+[Debug] [2026-4-7 19:43:22] The value of Progress is 65
+[Debug] [2026-4-7 19:43:25] The value of Progress is 70
+[Debug] [2026-4-7 19:43:27] The value of Progress is 75
+[Debug] [2026-4-7 19:43:29] The value of Progress is 80
+[Debug] [2026-4-7 19:43:31] The value of Progress is 85
+[Debug] [2026-4-7 19:43:33] The value of Progress is 90
+[Debug] [2026-4-7 19:43:35] The value of Progress is 95
+[Debug] [2026-4-7 19:43:37] The value of Progress is 100
+[Debug] [2026-4-7 19:43:37] COMMAND[Program Outer Flash] execute finish, takes 41.0 secs.
+[Debug] [2026-4-7 19:43:37] begin to send jtag flash verify cmd
+[Debug] [2026-4-7 19:43:37] Send RPC:8
+[Debug] [2026-4-7 19:43:37] Begin to send embed flash verify data.
+[Debug] [2026-4-7 19:43:37] Begin to send flash verify data.
+[Debug] [2026-4-7 19:43:37] End to send flash verify data.
+[Debug] [2026-4-7 19:43:37] End to send embed flash verify data.
+[Debug] [2026-4-7 19:43:37] Send cmd [Verify Outer Flash:20303] OK
+[Debug] [2026-4-7 19:43:37] Log::Print : COMMAND[Program Outer Flash] execute finish, takes 41.0 secs.
+[Debug] [2026-4-7 19:43:37] Log::Print : The start address of operating flash is 0x0.
+[Debug] [2026-4-7 19:43:37] The value of Progress is 1
+[Debug] [2026-4-7 19:43:37] The value of Progress is 6
+[Debug] [2026-4-7 19:43:37] The value of Progress is 10
+[Debug] [2026-4-7 19:43:37] The value of Progress is 15
+[Debug] [2026-4-7 19:43:38] The value of Progress is 20
+[Debug] [2026-4-7 19:43:38] The value of Progress is 25
+[Debug] [2026-4-7 19:43:38] The value of Progress is 30
+[Debug] [2026-4-7 19:43:38] The value of Progress is 35
+[Debug] [2026-4-7 19:43:38] The value of Progress is 40
+[Debug] [2026-4-7 19:43:38] The value of Progress is 45
+[Debug] [2026-4-7 19:43:38] The value of Progress is 50
+[Debug] [2026-4-7 19:43:38] The value of Progress is 55
+[Debug] [2026-4-7 19:43:38] The value of Progress is 60
+[Debug] [2026-4-7 19:43:39] The value of Progress is 65
+[Debug] [2026-4-7 19:43:39] The value of Progress is 70
+[Debug] [2026-4-7 19:43:39] The value of Progress is 75
+[Debug] [2026-4-7 19:43:39] The value of Progress is 80
+[Debug] [2026-4-7 19:43:39] The value of Progress is 85
+[Debug] [2026-4-7 19:43:39] The value of Progress is 90
+[Debug] [2026-4-7 19:43:39] The value of Progress is 95
+[Debug] [2026-4-7 19:43:39] The value of Progress is 100
+[Debug] [2026-4-7 19:43:40] COMMAND[Verify Outer Flash] execute successfully, takes 2.7 secs.
+[Debug] [2026-4-7 19:43:40] end to send jtag flash verify cmd
+[Debug] [2026-4-7 19:43:40] end to send jtag flash program cmd.
+[Debug] [2026-4-7 19:43:40] Log::Print : COMMAND[Verify Outer Flash] execute successfully, takes 2.7 secs.
+[Info] [2026-4-7 19:46:45] /***************************End Configration***************************/
