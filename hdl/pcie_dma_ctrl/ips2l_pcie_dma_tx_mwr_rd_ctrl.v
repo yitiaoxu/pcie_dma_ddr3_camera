@@ -31,7 +31,8 @@ module ips2l_pcie_dma_tx_mwr_rd_ctrl #(
     //ram_rd
     output  wire                        o_bar_rd_clk_en ,
     output  wire    [ADDR_WIDTH-1:0]    o_bar_rd_addr   ,
-    input           [127:0]             i_bar_rd_data
+    input           [127:0]             i_bar_rd_data   ,
+    input                               i_bar_rd_data_vld
 );
 
 reg                 rd_en_ff;
@@ -116,7 +117,8 @@ u_ips2l_pcie_dma_mwr_rd_ctrl
     //ram_rd
     .o_bar_rd_clk_en        (o_bar_rd_clk_en        ),
     .o_bar_rd_addr          (o_bar_rd_addr          ),
-    .i_bar_rd_data          (i_bar_rd_data          )
+    .i_bar_rd_data          (i_bar_rd_data          ),
+    .i_bar_rd_data_vld      (i_bar_rd_data_vld      )
 );
 
 endmodule

@@ -73,3 +73,4 @@ dev_map
 pnr 
 report_timing 
 gen_bit_stream -compress_bitstream true -master_configuration_clock_frequency {40M} 
+add_design C:/Users/23694/Desktop/ziguang_project/pcie_dma_test_100h/ipcore/DDR3/DDR3.idf

@@ -11,6 +11,22 @@ module pcie_dma_test (
 	input		[1:0]		rxp,			//
 	output wire	[1:0]		txn,			//pcie发送
 	output wire	[1:0]		txp,			// 
+	// DDR3 interface
+	output                  ddr3_cs_n,
+	output                  ddr3_reset_n,
+	output                  ddr3_ck_p,
+	output                  ddr3_ck_n,
+	output                  ddr3_cke,
+	output                  ddr3_ras_n,
+	output                  ddr3_cas_n,
+	output                  ddr3_we_n,
+	output                  ddr3_odt,
+	output      [14:0]      ddr3_addr,
+	output      [2:0]       ddr3_ba,
+	inout       [1:0]       ddr3_dqs_p,
+	inout       [1:0]       ddr3_dqs_n,
+	inout       [15:0]      ddr3_dq,
+	output      [1:0]       ddr3_dm,
 
 	// LED signals
 	output reg				ref_led,    
@@ -47,12 +63,13 @@ wire			dma_axis_slave0_tuser;
 
 // Reset debounce and sync
 wire			sync_button_rst_n; 			
+wire            sync_perst_n;
 wire			ref_core_rst_n;				
 wire			s_pclk_rstn;				
 
 // Internal signal
-wire			pclk_div2/*synthesis PAP_MARK_DEBUG="1"*/;  	// 用户时钟，x2 5gt/s时，为125MHZ 2.5gt/s时为62.5
-wire			pclk/*synthesis PAP_MARK_DEBUG="1"*/;			// 用户时钟，x2 5gt/s时，为125MHZ 2.5gt/s时为62.5			
+wire			pclk_div2;  	// 用户时钟，x2 5gt/s时，为125MHZ 2.5gt/s时为62.5
+wire			pclk;			// 用户时钟，x2 5gt/s时，为125MHZ 2.5gt/s时为62.5			
 wire			ref_clk; 					
 wire			core_rst_n;					
 
@@ -96,14 +113,41 @@ wire	[7:0]	xadm_nph_cdts;
 wire	[11:0]	xadm_npd_cdts;			
 wire	[7:0]	xadm_cplh_cdts;			
 wire	[11:0]	xadm_cpld_cdts;			
+// DDR3 interface and debug
+wire            ddr_init_done;
+wire [27:0]     ddr_axi_awaddr;
+wire            ddr_axi_awuser_ap;
+wire [3:0]      ddr_axi_awuser_id;
+wire [3:0]      ddr_axi_awlen;
+wire            ddr_axi_awready;
+wire            ddr_axi_awvalid;
+wire [127:0]    ddr_axi_wdata;
+wire [15:0]     ddr_axi_wstrb;
+wire            ddr_axi_wready;
+wire [27:0]     ddr_axi_araddr;
+wire            ddr_axi_aruser_ap;
+wire [3:0]      ddr_axi_aruser_id;
+wire [3:0]      ddr_axi_arlen;
+wire            ddr_axi_arready;
+wire            ddr_axi_arvalid;
+wire [127:0]    ddr_axi_rdata;
+wire            ddr_axi_rvalid;
+wire [31:0]     dbg_ddr_wr_addr;
+wire [31:0]     dbg_ddr_wr_len;
+wire [31:0]     dbg_ddr_rd_addr;
+wire [31:0]     dbg_ddr_rd_len;
+wire            dbg_ddr_wr_done;
+wire            dbg_ddr_rd_done;
+wire            dbg_ddr_oob;
+wire            dbg_ddr_not_ready;
 
-wire	[4:0]	smlh_ltssm_state/*synthesis PAP_MARK_DEBUG="1"*/;//link状态机
+wire	[4:0]	smlh_ltssm_state;//link状态机
 
 // Led lights up signal
 reg		[22:0]	ref_led_cnt;		
 reg		[26:0]	pclk_led_cnt;		
 wire			smlh_link_up; 	
-wire			rdlh_link_up/*synthesis PAP_MARK_DEBUG="1"*/; 	
+wire			rdlh_link_up; 	
 
 // Uart to APB 32bits
 wire			uart_p_sel;			
@@ -321,7 +365,122 @@ ips2l_pcie_dma #(
 	.i_apb_penable			(p_ce),						
 	.o_apb_prdy				(p_rdy_dma),				
 	.o_apb_prdata			(p_rdata_dma),				
+	.i_ddr_init_done        (ddr_init_done           ),
+	.o_ddr_axi_awaddr       (ddr_axi_awaddr          ),
+	.o_ddr_axi_awuser_ap    (ddr_axi_awuser_ap       ),
+	.o_ddr_axi_awuser_id    (ddr_axi_awuser_id       ),
+	.o_ddr_axi_awlen        (ddr_axi_awlen           ),
+	.i_ddr_axi_awready      (ddr_axi_awready         ),
+	.o_ddr_axi_awvalid      (ddr_axi_awvalid         ),
+	.o_ddr_axi_wdata        (ddr_axi_wdata           ),
+	.o_ddr_axi_wstrb        (ddr_axi_wstrb           ),
+	.i_ddr_axi_wready       (ddr_axi_wready          ),
+	.o_ddr_axi_araddr       (ddr_axi_araddr          ),
+	.o_ddr_axi_aruser_ap    (ddr_axi_aruser_ap       ),
+	.o_ddr_axi_aruser_id    (ddr_axi_aruser_id       ),
+	.o_ddr_axi_arlen        (ddr_axi_arlen           ),
+	.i_ddr_axi_arready      (ddr_axi_arready         ),
+	.o_ddr_axi_arvalid      (ddr_axi_arvalid         ),
+	.i_ddr_axi_rdata        (ddr_axi_rdata           ),
+	.i_ddr_axi_rvalid       (ddr_axi_rvalid          ),
+	.o_dbg_ddr_wr_addr      (dbg_ddr_wr_addr         ),
+	.o_dbg_ddr_wr_len       (dbg_ddr_wr_len          ),
+	.o_dbg_ddr_rd_addr      (dbg_ddr_rd_addr         ),
+	.o_dbg_ddr_rd_len       (dbg_ddr_rd_len          ),
+	.o_dbg_ddr_wr_done      (dbg_ddr_wr_done         ),
+	.o_dbg_ddr_rd_done      (dbg_ddr_rd_done         ),
+	.o_dbg_ddr_oob          (dbg_ddr_oob             ),
+	.o_dbg_ddr_not_ready    (dbg_ddr_not_ready       ),
 	.o_cross_4kb_boundary	(cross_4kb_boundary)		//4k边界
+);
+
+DDR3 u_ddr3 (
+    .ref_clk                (ref_clk                 ),
+    .resetn                 (sync_perst_n            ),
+    .core_clk               (                       ),
+    .pll_lock               (                       ),
+    .phy_pll_lock           (                       ),
+    .gpll_lock              (                       ),
+    .rst_gpll_lock          (                       ),
+    .ddrphy_cpd_lock        (                       ),
+    .ddr_init_done          (ddr_init_done           ),
+    .axi_awaddr             (ddr_axi_awaddr          ),
+    .axi_awuser_ap          (ddr_axi_awuser_ap       ),
+    .axi_awuser_id          (ddr_axi_awuser_id       ),
+    .axi_awlen              (ddr_axi_awlen           ),
+    .axi_awready            (ddr_axi_awready         ),
+    .axi_awvalid            (ddr_axi_awvalid         ),
+    .axi_wdata              (ddr_axi_wdata           ),
+    .axi_wstrb              (ddr_axi_wstrb           ),
+    .axi_wready             (ddr_axi_wready          ),
+    .axi_wusero_id          (                       ),
+    .axi_wusero_last        (                       ),
+    .axi_araddr             (ddr_axi_araddr          ),
+    .axi_aruser_ap          (ddr_axi_aruser_ap       ),
+    .axi_aruser_id          (ddr_axi_aruser_id       ),
+    .axi_arlen              (ddr_axi_arlen           ),
+    .axi_arready            (ddr_axi_arready         ),
+    .axi_arvalid            (ddr_axi_arvalid         ),
+    .axi_rdata              (ddr_axi_rdata           ),
+    .axi_rid                (                       ),
+    .axi_rlast              (                       ),
+    .axi_rvalid             (ddr_axi_rvalid          ),
+    .apb_clk                (pclk_div2               ),
+    .apb_rst_n              (core_rst_n              ),
+    .apb_sel                (1'b0                    ),
+    .apb_enable             (1'b0                    ),
+    .apb_addr               (8'b0                    ),
+    .apb_write              (1'b0                    ),
+    .apb_ready              (                       ),
+    .apb_wdata              (16'b0                   ),
+    .apb_rdata              (                       ),
+    .mem_cs_n               (ddr3_cs_n               ),
+    .mem_rst_n              (ddr3_reset_n            ),
+    .mem_ck                 (ddr3_ck_p               ),
+    .mem_ck_n               (ddr3_ck_n               ),
+    .mem_cke                (ddr3_cke                ),
+    .mem_ras_n              (ddr3_ras_n              ),
+    .mem_cas_n              (ddr3_cas_n              ),
+    .mem_we_n               (ddr3_we_n               ),
+    .mem_odt                (ddr3_odt                ),
+    .mem_a                  (ddr3_addr               ),
+    .mem_ba                 (ddr3_ba                 ),
+    .mem_dqs                (ddr3_dqs_p              ),
+    .mem_dqs_n              (ddr3_dqs_n              ),
+    .mem_dq                 (ddr3_dq                 ),
+    .mem_dm                 (ddr3_dm                 ),
+    .dbg_gate_start         (1'b0                    ),
+    .dbg_cpd_start          (1'b0                    ),
+    .dbg_ddrphy_rst_n       (1'b1                    ),
+    .dbg_gpll_scan_rst      (1'b0                    ),
+    .samp_position_dyn_adj  (1'b0                    ),
+    .init_samp_position_even(16'b0                   ),
+    .init_samp_position_odd (16'b0                   ),
+    .wrcal_position_dyn_adj (1'b0                    ),
+    .init_wrcal_position    (16'b0                   ),
+    .force_read_clk_ctrl    (1'b0                    ),
+    .init_slip_step         (8'b0                    ),
+    .init_read_clk_ctrl     (6'b0                    ),
+    .debug_calib_ctrl       (                       ),
+    .dbg_slice_status       (                       ),
+    .dbg_slice_state        (                       ),
+    .debug_data             (                       ),
+    .dbg_dll_upd_state      (                       ),
+    .debug_gpll_dps_phase   (                       ),
+    .dbg_rst_dps_state      (                       ),
+    .dbg_tran_err_rst_cnt   (                       ),
+    .dbg_ddrphy_init_fail   (                       ),
+    .debug_cpd_offset_adj   (1'b0                    ),
+    .debug_cpd_offset_dir   (1'b0                    ),
+    .debug_cpd_offset       (10'b0                   ),
+    .debug_dps_cnt_dir0     (                       ),
+    .debug_dps_cnt_dir1     (                       ),
+    .ck_dly_en              (1'b0                    ),
+    .init_ck_dly_step       (8'b0                    ),
+    .ck_dly_set_bin         (                       ),
+    .align_error            (                       ),
+    .debug_rst_state        (                       ),
+    .debug_cpd_state        (                       )
 );
 
 // CFG CTRL

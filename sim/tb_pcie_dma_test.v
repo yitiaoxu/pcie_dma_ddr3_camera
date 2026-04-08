@@ -44,6 +44,32 @@ module tb_pcie_dma_test;
     wire [31:0]     o_apb_prdata;
 
     wire            o_cross_4kb_boundary;
+    reg             i_ddr_init_done;
+    wire [27:0]     o_ddr_axi_awaddr;
+    wire            o_ddr_axi_awuser_ap;
+    wire [3:0]      o_ddr_axi_awuser_id;
+    wire [3:0]      o_ddr_axi_awlen;
+    reg             i_ddr_axi_awready;
+    wire            o_ddr_axi_awvalid;
+    wire [127:0]    o_ddr_axi_wdata;
+    wire [15:0]     o_ddr_axi_wstrb;
+    reg             i_ddr_axi_wready;
+    wire [27:0]     o_ddr_axi_araddr;
+    wire            o_ddr_axi_aruser_ap;
+    wire [3:0]      o_ddr_axi_aruser_id;
+    wire [3:0]      o_ddr_axi_arlen;
+    reg             i_ddr_axi_arready;
+    wire            o_ddr_axi_arvalid;
+    reg [127:0]     i_ddr_axi_rdata;
+    reg             i_ddr_axi_rvalid;
+    wire [31:0]     o_dbg_ddr_wr_addr;
+    wire [31:0]     o_dbg_ddr_wr_len;
+    wire [31:0]     o_dbg_ddr_rd_addr;
+    wire [31:0]     o_dbg_ddr_rd_len;
+    wire            o_dbg_ddr_wr_done;
+    wire            o_dbg_ddr_rd_done;
+    wire            o_dbg_ddr_oob;
+    wire            o_dbg_ddr_not_ready;
 
     // Test vectors
     reg [31:0]      wr_addr32;
@@ -115,6 +141,32 @@ module tb_pcie_dma_test;
         .i_apb_penable          (i_apb_penable),
         .o_apb_prdy             (o_apb_prdy),
         .o_apb_prdata           (o_apb_prdata),
+        .i_ddr_init_done        (i_ddr_init_done),
+        .o_ddr_axi_awaddr       (o_ddr_axi_awaddr),
+        .o_ddr_axi_awuser_ap    (o_ddr_axi_awuser_ap),
+        .o_ddr_axi_awuser_id    (o_ddr_axi_awuser_id),
+        .o_ddr_axi_awlen        (o_ddr_axi_awlen),
+        .i_ddr_axi_awready      (i_ddr_axi_awready),
+        .o_ddr_axi_awvalid      (o_ddr_axi_awvalid),
+        .o_ddr_axi_wdata        (o_ddr_axi_wdata),
+        .o_ddr_axi_wstrb        (o_ddr_axi_wstrb),
+        .i_ddr_axi_wready       (i_ddr_axi_wready),
+        .o_ddr_axi_araddr       (o_ddr_axi_araddr),
+        .o_ddr_axi_aruser_ap    (o_ddr_axi_aruser_ap),
+        .o_ddr_axi_aruser_id    (o_ddr_axi_aruser_id),
+        .o_ddr_axi_arlen        (o_ddr_axi_arlen),
+        .i_ddr_axi_arready      (i_ddr_axi_arready),
+        .o_ddr_axi_arvalid      (o_ddr_axi_arvalid),
+        .i_ddr_axi_rdata        (i_ddr_axi_rdata),
+        .i_ddr_axi_rvalid       (i_ddr_axi_rvalid),
+        .o_dbg_ddr_wr_addr      (o_dbg_ddr_wr_addr),
+        .o_dbg_ddr_wr_len       (o_dbg_ddr_wr_len),
+        .o_dbg_ddr_rd_addr      (o_dbg_ddr_rd_addr),
+        .o_dbg_ddr_rd_len       (o_dbg_ddr_rd_len),
+        .o_dbg_ddr_wr_done      (o_dbg_ddr_wr_done),
+        .o_dbg_ddr_rd_done      (o_dbg_ddr_rd_done),
+        .o_dbg_ddr_oob          (o_dbg_ddr_oob),
+        .o_dbg_ddr_not_ready    (o_dbg_ddr_not_ready),
         .o_cross_4kb_boundary   (o_cross_4kb_boundary)
     );
 
@@ -231,6 +283,12 @@ module tb_pcie_dma_test;
         i_apb_pstrb  = 4'b0;
         i_apb_pwrite = 1'b0;
         i_apb_penable= 1'b0;
+        i_ddr_init_done = 1'b1;
+        i_ddr_axi_awready = 1'b1;
+        i_ddr_axi_wready = 1'b1;
+        i_ddr_axi_arready = 1'b1;
+        i_ddr_axi_rdata = 128'h0;
+        i_ddr_axi_rvalid = 1'b0;
 
         wr_addr32 = 32'h0000_0040;
         // Use byte-symmetric pattern to avoid endian ambiguity in this minimal test.

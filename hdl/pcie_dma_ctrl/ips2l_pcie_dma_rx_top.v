@@ -34,11 +34,41 @@ module ips2l_pcie_dma_rx_top #(
     input                               i_bar0_rd_clk_en        ,
     input           [ADDR_WIDTH-1:0]    i_bar0_rd_addr          ,
     output  wire    [127:0]             o_bar0_rd_data          ,
+    output  wire                        o_bar0_rd_data_vld      ,
 
     //bar2 rd interface
     input                               i_bar2_rd_clk_en        ,
     input           [ADDR_WIDTH-1:0]    i_bar2_rd_addr          ,
     output  wire    [127:0]             o_bar2_rd_data          ,
+    output  wire                        o_bar2_rd_data_vld      ,
+
+    // DDR3 AXI user interface (BAR0 backend)
+    input                               i_ddr_init_done          ,
+    output  wire    [27:0]              o_ddr_axi_awaddr         ,
+    output  wire                        o_ddr_axi_awuser_ap      ,
+    output  wire    [3:0]               o_ddr_axi_awuser_id      ,
+    output  wire    [3:0]               o_ddr_axi_awlen          ,
+    input                               i_ddr_axi_awready        ,
+    output  wire                        o_ddr_axi_awvalid        ,
+    output  wire    [127:0]             o_ddr_axi_wdata          ,
+    output  wire    [15:0]              o_ddr_axi_wstrb          ,
+    input                               i_ddr_axi_wready         ,
+    output  wire    [27:0]              o_ddr_axi_araddr         ,
+    output  wire                        o_ddr_axi_aruser_ap      ,
+    output  wire    [3:0]               o_ddr_axi_aruser_id      ,
+    output  wire    [3:0]               o_ddr_axi_arlen          ,
+    input                               i_ddr_axi_arready        ,
+    output  wire                        o_ddr_axi_arvalid        ,
+    input           [127:0]             i_ddr_axi_rdata          ,
+    input                               i_ddr_axi_rvalid         ,
+    output  wire    [31:0]              o_dbg_ddr_wr_addr        ,
+    output  wire    [31:0]              o_dbg_ddr_wr_len         ,
+    output  wire    [31:0]              o_dbg_ddr_rd_addr        ,
+    output  wire    [31:0]              o_dbg_ddr_rd_len         ,
+    output  wire                        o_dbg_ddr_wr_done        ,
+    output  wire                        o_dbg_ddr_rd_done        ,
+    output  wire                        o_dbg_ddr_oob            ,
+    output  wire                        o_dbg_ddr_not_ready      ,
 
     //bar1 wr interface
     output  reg                         o_bar1_wr_en            ,
@@ -92,17 +122,18 @@ wire                        mwr_wr_en;
 wire    [ADDR_WIDTH-1:0]    mwr_wr_addr;
 wire    [127:0]             mwr_wr_data;
 wire    [15:0]              mwr_wr_be;
-wire    [1:0]               mwr_wr_bar_hit/*synthesis PAP_MARK_DEBUG="1"*/;
+wire    [1:0]               mwr_wr_bar_hit;
 //cpld wr
 wire                        cpld_wr_en;
 wire    [ADDR_WIDTH-1:0]    cpld_wr_addr;
 wire    [127:0]             cpld_wr_data;
 wire    [15:0]              cpld_wr_be;
 wire    [1:0]               cpld_wr_bar_hit;
+reg                         bar2_rd_data_vld_r;
 //bar0 wr interface
-reg                         bar0_wr_en/*synthesis PAP_MARK_DEBUG="1"*/;
+reg                         bar0_wr_en;
 reg     [ADDR_WIDTH-1:0]    bar0_wr_addr;
-reg     [127:0]             bar0_wr_data/*synthesis PAP_MARK_DEBUG="1"*/;
+reg     [127:0]             bar0_wr_data;
 reg     [15:0]              bar0_wr_byte_en;
 //bar2 wr interface
 wire                        bar2_wr_en;
@@ -264,18 +295,47 @@ assign bar2_wr_addr     = cpld_wr_addr;
 assign bar2_wr_data     = cpld_wr_data;
 assign bar2_wr_byte_en  = cpld_wr_be;
 
-ips2l_pcie_dma_ram ips2l_pcie_dma_bar0 (
-    .wr_data            (bar0_wr_data               ),  // input [127:0]
-    .wr_addr            (bar0_wr_addr               ),  // input [8:0]
-    .wr_en              (bar0_wr_en                 ),  // input
-    .wr_byte_en         (bar0_wr_byte_en            ),  // input [15:0]
-    .wr_clk             (clk                        ),  // input
-    .wr_rst             (~rst_n                     ),  // input
-    .rd_addr            (i_bar0_rd_addr             ),  // input [8:0]
-    .rd_data            (o_bar0_rd_data             ),  // output [127:0]
-    .rd_clk             (clk                        ),  // input
-    .rd_clk_en          (i_bar0_rd_clk_en           ),  // input
-    .rd_rst             (~rst_n                     )   // input
+ips2l_pcie_dma_bar0_ddr_bridge #(
+    .ADDR_WIDTH         (ADDR_WIDTH                 ),
+    .DDR_TEST_BASE      (32'h0100_0000             ),
+    .DDR_TEST_SIZE      (32'h0010_0000             )
+) u_ips2l_pcie_dma_bar0_ddr_bridge (
+    .clk                (clk                        ),
+    .rst_n              (rst_n                      ),
+    .i_ddr_init_done    (i_ddr_init_done            ),
+    .i_wr_en            (bar0_wr_en                 ),
+    .i_wr_addr          (bar0_wr_addr               ),
+    .i_wr_data          (bar0_wr_data               ),
+    .i_wr_be            (bar0_wr_byte_en            ),
+    .i_rd_req           (i_bar0_rd_clk_en           ),
+    .i_rd_addr          (i_bar0_rd_addr             ),
+    .o_rd_data          (o_bar0_rd_data             ),
+    .o_rd_data_vld      (o_bar0_rd_data_vld         ),
+    .o_axi_awaddr       (o_ddr_axi_awaddr           ),
+    .o_axi_awuser_ap    (o_ddr_axi_awuser_ap        ),
+    .o_axi_awuser_id    (o_ddr_axi_awuser_id        ),
+    .o_axi_awlen        (o_ddr_axi_awlen            ),
+    .i_axi_awready      (i_ddr_axi_awready          ),
+    .o_axi_awvalid      (o_ddr_axi_awvalid          ),
+    .o_axi_wdata        (o_ddr_axi_wdata            ),
+    .o_axi_wstrb        (o_ddr_axi_wstrb            ),
+    .i_axi_wready       (i_ddr_axi_wready           ),
+    .o_axi_araddr       (o_ddr_axi_araddr           ),
+    .o_axi_aruser_ap    (o_ddr_axi_aruser_ap        ),
+    .o_axi_aruser_id    (o_ddr_axi_aruser_id        ),
+    .o_axi_arlen        (o_ddr_axi_arlen            ),
+    .i_axi_arready      (i_ddr_axi_arready          ),
+    .o_axi_arvalid      (o_ddr_axi_arvalid          ),
+    .i_axi_rdata        (i_ddr_axi_rdata            ),
+    .i_axi_rvalid       (i_ddr_axi_rvalid           ),
+    .o_dbg_wr_addr      (o_dbg_ddr_wr_addr          ),
+    .o_dbg_wr_len       (o_dbg_ddr_wr_len           ),
+    .o_dbg_rd_addr      (o_dbg_ddr_rd_addr          ),
+    .o_dbg_rd_len       (o_dbg_ddr_rd_len           ),
+    .o_dbg_wr_done      (o_dbg_ddr_wr_done          ),
+    .o_dbg_rd_done      (o_dbg_ddr_rd_done          ),
+    .o_dbg_oob          (o_dbg_ddr_oob              ),
+    .o_dbg_not_ready    (o_dbg_ddr_not_ready        )
 );
 
 ips2l_pcie_dma_ram ips2l_pcie_dma_bar2 (
@@ -291,5 +351,15 @@ ips2l_pcie_dma_ram ips2l_pcie_dma_bar2 (
     .rd_clk_en          (i_bar2_rd_clk_en           ),  // input
     .rd_rst             (~rst_n                     )   // input
 );
+
+always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        bar2_rd_data_vld_r <= 1'b0;
+    end else begin
+        bar2_rd_data_vld_r <= i_bar2_rd_clk_en;
+    end
+end
+
+assign o_bar2_rd_data_vld = bar2_rd_data_vld_r;
 
 endmodule

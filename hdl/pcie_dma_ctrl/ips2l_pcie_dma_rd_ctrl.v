@@ -32,7 +32,8 @@ module ips2l_pcie_dma_rd_ctrl #(
     //ram_rd
     output  reg                         o_bar_rd_clk_en ,
     output  wire    [ADDR_WIDTH-1:0]    o_bar_rd_addr   ,
-    input           [127:0]             i_bar_rd_data
+    input           [127:0]             i_bar_rd_data   ,
+    input                               i_bar_rd_data_vld
 );
 
 localparam FIFO_DEEP = 8'd128;    //should be 2^N  real_deep = deep < 16 ? 16 : deep;
@@ -130,7 +131,7 @@ always@(posedge clk or negedge rst_n)
 begin
     if(!rst_n)
         rd_data_ff <= 128'b0;
-    else if(!rd_ram_hold_ff)
+    else if(i_bar_rd_data_vld)
         rd_data_ff <= i_bar_rd_data;
 end
 
@@ -153,7 +154,7 @@ begin
         shift_data_cnt <= 10'b0;
     else if(rd_start)
         shift_data_cnt <= i_rd_length;
-    else if(!o_rd_ram_hold)
+    else if(i_bar_rd_data_vld)
     begin
         if(shift_data_cnt >= 10'd4)
             shift_data_cnt <= shift_data_cnt - 10'd4;
@@ -166,7 +167,7 @@ always@(posedge clk or negedge rst_n)
 begin
     if(!rst_n)
         shift_data_cnt_ff  <= 10'b0;
-    else
+    else if(i_bar_rd_data_vld)
         shift_data_cnt_ff  <= shift_data_cnt;
 end
 
@@ -178,7 +179,7 @@ begin
     else if(o_rd_ram_hold)
         ram_data_out_vld <= 1'b0;
     else
-        ram_data_out_vld <= o_bar_rd_clk_en;
+        ram_data_out_vld <= i_bar_rd_data_vld;
 end
 
 //shift out data valid
